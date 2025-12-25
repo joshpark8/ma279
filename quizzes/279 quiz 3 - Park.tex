@@ -1,0 +1,103 @@
+\documentclass{article}
+\setlength{\headheight}{22.50113pt}
+\addtolength{\topmargin}{-10.50113pt}
+
+\input{preamble}
+\input{letterfont}
+\input{macros}
+
+\fancyhead[L]{\bd{Josh Park \\ Prof. Brooke Max}}
+\fancyhead[C]{\bd{MA 279 -- Modern Mathematics \\ Quiz 3 (Oct 1)}}
+\fancyhead[R]{\bd{Fall 2025 \\ Page \thepage}}
+\begin{document}
+\setcounter{section}{3}\pagebreak
+
+\setcounter{exercise}{1}
+\begin{prompt}
+The exam will span Chapters 1-6.
+You will create two questions for the exam from any of those chapters.
+One question will be multiple choice, and one question will be free response.
+You will give the complete solution to both questions.
+
+\begin{itemize}
+  \item[$-$] For your multiple choice question, you must give the correct answer and provide justification for at least one of the incorrect answers you have included.
+    It could also be a series of four True/False questions.
+\item[$-$] For your free response question, you can prepare a problem that involves multiple parts or multiple answers (it can use graphics as well).
+      Your problem should not be a simple question with a short answer.
+\end{itemize}
+For both questions, include
+the chapter(s) your question is related to (2 points),
+your questions (4 points), and
+your complete answers (if using AI, include which AI software you used and whether you had to modify the answer or not to make it complete) (4 points).
+
+If you choose to modify a homework problem, list the homework problem, how you changed it, and how the changes made the problem more interesting.
+You should not copy a homework problem and change the numbers unless the way you have changed the numbers makes the reader have to consider a different type of case.
+\end{prompt}
+Both questions are related to chapter 2.3.
+
+Consider the following table of sequential voter coalitions for Alice, Bob, Charlie, and Dirk ($A,B,C,D\in\N$).
+The underlined player indicates the pivotal player for that ordering.
+Not all pivotal players are underlined.
+\begin{center}
+    \begin{tabular}{c c c c}
+      $\langle \, A,     B,      C,          D\, \rangle$ & \quad % 1
+      $\langle \, B,     A,      C,     D\, \rangle$ & \quad
+      $\langle \, C,     A,      B,     D\, \rangle$ & \quad
+      $\langle \, D,     A,      \ul{B},     C\, \rangle$ \\
+      $\langle \, A,     B,      \ul{D},     C\, \rangle$ & \quad % 2
+      $\langle \, B,     A,      D,     C\, \rangle$ & \quad
+      $\langle \, C,     A,      D,     B\, \rangle$ & \quad
+      $\langle \, D,     A,      C,     B\, \rangle$ \\
+      $\langle \, A,     C,      B,     D\, \rangle$ & \quad % 3
+      $\langle \, B,     C,      \ul{A},     D\, \rangle$ & \quad
+      $\langle \, C,     B,      A,     D\, \rangle$ & \quad
+      $\langle \, D,     B,      A,      C\, \rangle$ \\
+      $\langle \, A,     C,      \ul{D},     B\, \rangle$ & \quad % 4
+      $\langle \, B,     C,      \ul{D},     A\, \rangle$ & \quad
+      $\langle \, C,     B,      D,     A\, \rangle$ & \quad
+      $\langle \, D,     B,      C,      A\, \rangle$ \\
+      $\langle \, A,     D,      B,     C\, \rangle$ & \quad % 5
+      $\langle \, B,     \ul{D},     A,      C\, \rangle$ & \quad
+      $\langle \, C,     \ul{D},     A,      B\, \rangle$ & \quad
+      $\langle \, D,     C,      A,      B\, \rangle$ \\
+      $\langle \, A,     D,      \ul{C},     B\, \rangle$ & \quad % 6
+      $\langle \, B,     D,     C,      A\, \rangle$ & \quad
+      $\langle \, C,     D,     B,      A\, \rangle$ & \quad
+      $\langle \, D,     C,      B,      A\, \rangle$
+    \end{tabular}
+  \end{center}
+  Assume our quota must be strictly greater than 50\% of the votes, i.e. $q = \lfloor\frac{A+B+C+D}{2}\rfloor + 1$.
+  \begin{ques}
+    Which of the following is \bd{not} a possible list of weights $[q:A,B,C,D]$?
+  \end{ques}
+  \begin{enumerate}[label=(\alph*)]
+    \item $[13:4,5,7,8]$
+    \item $[18:3,8,9,15]$
+    \item $[102:1,2,99,100]$
+    \item $[102:1,99,2,100]$
+  \end{enumerate}
+
+  \begin{ques}
+    Complete the table by clearly marking the pivotal player for each sequential coalition.
+    Find the Shapely-Shubik power distribution for this table.
+    What do you notice?
+  \end{ques}
+  \vfill
+  Solutions on next page.
+  \pagebreak
+
+  \setcounter{ques}{0}
+
+  \it{Question 1.}
+  (c) is not possible.
+
+
+  \it{Question 2.}
+  Completed table: \img{image.png}{.62}
+
+  SS distribution:
+  \[ \sigma_A = \frac{2}{24},\qquad\sigma_B = \frac{6}{24},\qquad\sigma_C = \frac{6}{24},\qquad\sigma_D = \frac{10}{24}\]
+
+  The SS power index for $B\tand C$ are equal, even though $B\tand C$ can have a huge difference in voting weight
+\end{document}
+

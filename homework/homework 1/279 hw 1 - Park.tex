@@ -1,0 +1,392 @@
+\documentclass{article}
+\setlength{\headheight}{22.50113pt}
+\addtolength{\topmargin}{-10.50113pt}
+
+\input{preamble}
+\input{letterfont}
+\input{macros}
+
+\fancyhead[L]{\bd{Josh Park \\ Prof. Brooke Max}}
+\fancyhead[C]{\bd{MA 279 -- Modern Mathematics \\ Homework 1 (Sep 2)}}
+\fancyhead[R]{\bd{Fall 2025 \\ Page \thepage}}
+
+\begin{document}
+\setcounter{section}{1}\pagebreak
+
+\setcounter{exercise}{3} % 1.4
+\begin{exercise}
+The student body at Eureka High School is having an election for Homecoming Queen.
+The candidates are Alicia, Brandy, Cleo, and Dionne ($A,\ B,\ C,\tand D$ for short).
+\img{fig 1-26.png}{0.5}
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item How many students voted in this election?
+
+    \begin{solution}
+      $202 + 160 + 153 + 145 + 125 + 110 + 108 + 102 + 55 = 1160$
+    \end{solution}
+
+  \item How many first-place votes are needed for a majority?
+
+    \begin{solution}
+    $1160/2 = 580$ $\imp$ candidates need $\ge 581$ first place votes to win the majority.
+    \end{solution}
+
+  \item Which candidate had the fewest last-place votes?
+
+    \begin{solution}
+      Candidate A, since none of the votes list A as the 4th choice.
+    \end{solution}
+\end{enumerate}\pagebreak
+
+\setcounter{exercise}{7} % 1.8
+\begin{note}
+  Exercises 5 through 8 refer to the following format for a preference ballot:
+  The names of the candidates are printed on the ballot in some random order, and the voter is simply asked to rank the candidates.
+  For ease of reference we call this the ``printed-names'' format.
+\end{note}
+\begin{exercise}
+Table 1-29 shows a conventional preference schedule for an
+election. Rewrite Table 1-29 using a format like that in
+Table 1-27 (as if the ballots were ``printed-names'' ballots).
+\img{fig 1-29.png}{0.5}
+\end{exercise}
+\begin{solution}
+  \begin{center}
+    \begin{tabular}{| c | c | c | c | c | c |}
+      \hline
+      Number of voters &  14 &  10 &   8 &   7 &   4 \\
+      \hline
+      A                & 2nd & 3rd & 1st & 5th & 3rd \\
+      \hline
+      B                & 1st & 1st & 2nd & 3rd & 2nd \\
+      \hline
+      C                & 5th & 5th & 5th & 2nd & 4th \\
+      \hline
+      D                & 4th & 2nd & 4th & 1st & 5th \\
+      \hline
+      E                & 3rd & 4th & 3rd & 4th & 1st \\
+      \hline
+    \end{tabular}
+  \end{center}
+\end{solution}
+\pagebreak
+
+\setcounter{exercise}{9} % 1.10
+\begin{exercise}
+The Epicurean Society is holding its annual election for
+president.
+The three candidates are $A$, $B$, and $C$.
+Twenty percent of the voters like $A$ the most and $B$ the least.
+Forty percent of the voters like $B$ the most and $A$ the least.
+Of the remaining voters 225 prefer $C$ to $B$ and $B$ to $A$, and 675 prefer $C$ to $A$ and $A$ to $B$.
+Write out the preference schedule for this election.
+\end{exercise}
+\begin{solution}
+  We are given that between the candidates, 20\% like $A$ the most and $B$ the least, while 40\% like $B$ the most and $A$ the least.
+  This composes 20+40 = 60\% of our voter base, and we also know there are $225 + 675 = 900$ voters remaining, hence $900 = 0.4N$ where $N$ is the total voter base.
+  Hence we find $N = 2250 \imp 0.2N = 450$.
+  \begin{center}
+    \begin{tabular}{| c | c | c | c | c |}
+        \hline
+        Number of voters  &  450 &  900 &  225 & 675 \\
+        \hline
+        1st               &    A &    B &    C &   C \\
+        \hline
+        2nd               &    C &    C &    B &   A \\
+        \hline
+        3rd               &    B &    A &    A &   B \\
+    \hline
+    \end{tabular}
+  \end{center}
+\end{solution}
+\pagebreak
+
+\setcounter{exercise}{13} % 1.14
+\begin{exercise}
+  Table 1-34 shows the preference schedule for an election with four candidates ($A$, $B$, $C$, and $D$).
+  \img{fig 1-34.png}{0.5}
+  Use the plurality method to
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item find the winner of the election.
+    \begin{solution}
+      By adding the top row of the table and grouping by candidate,  we find that $B$ has the most 1st place votes with 14.
+    \end{solution}
+
+  \item find the complete ranking of the candidates.
+    \begin{solution}
+      $B>A>D>C$
+    \end{solution}
+\end{enumerate}
+\pagebreak
+
+\setcounter{exercise}{17} % 1.18
+\begin{exercise}
+Table 1-26 (see Exercise 4) shows the preference schedule for an election with four candidates ($A$, $B$, $C$, and $D$)
+In this election ties are not allowed to stand, and the following tie-breaking rule is used:
+Whenever there is a tie between candidates, the tie is broken in favor of the candidate with the fewer last-place votes.
+\img{fig 1-26.png}{0.5}
+Use the plurality method to
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item find the winner of the election.
+    \begin{solution}
+      Grouping the votes by candidate yields \begin{align*}
+        A = B = 310, \qqquad  C = D = 270.
+      \end{align*}
+      To break the tie for first place we note that $A_4=0$ while $B_4>0$, where $X_k$ denotes the total sum of votes in which candidate $X$ was ranked $k$th.
+      Thus $A$ must trivially have less last place votes than $B$ and is the winner of the election.
+    \end{solution}
+
+  \item find the complete ranking of the candidates.
+    \begin{solution}
+      Counting last place votes for $C\tand D$ yields $C_4 = 449$ and $D_4 = 421$.
+      Hence the complete ranking is $A > B > D > C$.
+    \end{solution}
+
+\end{enumerate}
+\pagebreak
+
+\setcounter{exercise}{19} % 1.20
+\begin{exercise}
+  Table 1-26 (see Exercise 4) shows the preference schedule for an election with four candidates ($A$, $B$, $C$, and $D$).
+  In this election ties are not allowed to stand, and the following tie-breaking rule is used: Whenever there is a tie between two candidates, the tie is broken in favor of the winner of a head-to-head comparison between the candidates.
+  \img{fig 1-26.png}{0.5}
+  Use the plurality method to
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item find the winner of the election.
+    \begin{solution}
+      Counting the first place votes yields
+      \begin{align*}
+        A_1 = 310, \qqquad B_1 = 210, \qqquad C_1 = D_1 = 270.
+      \end{align*}
+      Hence $A$ is the uncontested winner of the election.
+    \end{solution}
+
+  \item find the complete ranking of the candidates.
+    \begin{solution}
+      Obviously $A\tand B$ are first and last place, respectively.
+      Since $C \tand D$ are tied, we must compare the next row of rankings.
+      Counting second place votes, we find
+      \begin{align*}
+        C_2 = 261 \qquad \qquad D_2 = 257.
+      \end{align*}
+      Hence $A > C > D > B$.
+    \end{solution}
+\end{enumerate}
+\pagebreak
+
+\setcounter{exercise}{23} % 1.24
+\begin{exercise}
+  Table 1-33 (see Exercise 13) shows the preference schedule for an election with four candidates ($A$, $B$, $C$, and $D$).
+  \img{fig 1-33.png}{0.5}
+  Use the Borda count method to
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item find the winner of the election.
+    \begin{solution}
+      Counting first place votes, we see
+      \begin{align*}
+        A_1 &= 4\cdot (5) = 20 \\
+        B_1 &= 4\cdot (4 + 2) = 24\\
+        C_1 &= 4\cdot (6 + 2 + 2 + 2) = 48 \\
+        D_1 &= 4\cdot (0) = 0.
+      \end{align*}
+      Hence $C$ is clearly the winner.
+    \end{solution}
+
+  \item find the complete ranking of the candidates.
+    \begin{solution}
+      As above, $C > B > A > D$.
+    \end{solution}
+\end{enumerate}
+\pagebreak
+
+\setcounter{exercise}{36} % 1.37
+\begin{exercise}
+  Table 1-40 shows the preference schedule for an election with five candidates ($A$, $B$, $C$, $D$, and $E$).
+  \img{fig 1-40.png}{0.5}
+  Find the complete ranking of the candidates using the plurality-with-elimination method.
+\end{exercise}
+\begin{solution}
+Counting the row of first place choices gives
+\begin{align*}
+  A = 8 \qqquad
+  B = 4 \qqquad
+  C = 11 \qqquad
+  D = 12 \qqquad
+  E = 5.
+\end{align*}
+Clearly $B$ has the least votes, whence we remove it from the pool and redistribute its votes.
+\begin{align*}
+  A = 8 \qqquad
+  \cancel{B = 4} \qqquad
+  C = 11 \qqquad
+  D = 12 \qqquad
+  E = \color{black}{5}\color{red}\mathop{+}4 = 9 \color{black}.
+\end{align*}
+Now $A$ has the least votes, so we do the same as before.
+\begin{align*}
+  \cancel{A = 8} \qqquad
+  C = \color{black}{11}\color{red}\mathop{+}1 = 12 \color{black} \qqquad
+  D = \color{black}{12}\color{red}\mathop{+}2 = 14 \color{black} \qqquad
+  E = \color{black}{9}\color{red}\mathop{+}5 = 14 \color{black}.
+\end{align*}
+Since $C$ is now in last, we redistribute its votes once more to break the tie between $D\tand E$.
+\begin{align*}
+  \cancel{C = 12} \qqquad
+  D = \color{black}{14}\color{red}\mathop{+} 5 = 19 \color{black} \qqquad
+  E = \color{black}{14}\color{red}\mathop{+} 6 \mathop{+} 1 = 21 \color{black}.
+\end{align*}
+Hence our final ordering is $E > D > C > A > B$.
+\end{solution}
+\pagebreak
+
+\setcounter{exercise}{43} % 1.44
+\begin{exercise}
+  Table 1-34 (see Exercise 14) shows the preference schedule for an election with four candidates ($A$, $B$, $C$, and $D$).
+  \img{fig 1-34.png}{0.5}
+  Use the method of pairwise comparisons to
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item find the winner of the election.
+    \begin{solution}
+      We can use a $4\times 4$ table to represent the comparisons as below.
+      \img{q44 table.png}{0.35}
+      In this table, a cell $(i,j)$ is marked green if the candidate $i$ (row) beats candidate $j$ (column), and red otherwise (except, obviously, along the diagonal).
+      For example, we can see that $A$ and $B$ recieved 9 and 14 votes for first place, respectively.
+      Hence $B > A$ and the cell $(B,A)$ is green.
+      By noticing that every cell in row $B$ is green, we can easily see that $B$ is the winner.
+    \end{solution}
+
+  \item find the complete ranking of the candidates.
+    \begin{solution}
+      To rank the candidates, we can simply rank how many green cells are in each of their rows.
+      Then, the order is $B > A > D > C$.
+    \end{solution}
+\end{enumerate}
+\pagebreak
+
+\setcounter{exercise}{50} % 1.51
+\begin{exercise}
+  Use Table 1-41 to illustrate why the Borda count method violates the Condorcet criterion.
+  \img{fig 1-41.png}{0.5}
+\end{exercise}
+\begin{solution}
+  Notice how the first column holds a majority stake of the electorate with $A$ at the top of the ticket, whence $A$ will automatically win any pairwise matchups against the remaining candidates.
+  However, computing the Borda count yields
+  \begin{align*}
+    A = 29 \qqquad B = 26 \qqquad C = 30 \qqquad D = 19.
+  \end{align*}
+  Hence $C$ wins the election and the Condorcet criterion is violated.
+\end{solution}
+\pagebreak
+
+\setcounter{exercise}{64} % 1.65
+\begin{exercise}
+\bd{The 2006 Associated Press college football poll.}
+The AP college football poll is a ranking of the top 25 college football teams in the country.
+The voters in the AP poll are a group of sportswriters and broadcasters chosen from across the country.
+The top 25 teams are ranked using a conventional Borda count: a first-place vote is worth 25 points, a second-place vote is worth 24 points, a third-place vote is worth 23 points, and so on.
+A last-place vote is worth 1 point.
+Table 1-44 shows the ranking and total points for each of the top three teams at the end of the 2006 regular season.
+(The remaining 22 teams are not shown here because they are irrelevant to this exercise.)
+\img{fig 1-44.png}{0.3}
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item Given that Ohio State was the unanimous first-place choice of all the voters, find the number of voters that participated in the poll.
+    \begin{solution}
+      Given each first place vote is 25 points, we can see there are $\frac{1625}{25} = 65$ unique voters.
+    \end{solution}
+
+  \item Given that all the voters had Florida in either second or third place, find the number of second-place and the number of third-place votes for Florida.
+    \begin{solution}
+      We can set up a system of equations as follows.
+      Let $x$ and $y$ represent the number of votes Florida recieved for second and third place, respectively.
+      Then
+      \begin{align*}
+        \systeme{24x + 23y = 1529, x+y = 65}
+      \end{align*}
+      A simple substitution yields $y = 31 \tand x=34$.
+      Hence Florida recieved 34 votes for second and 31 votes for third place.
+    \end{solution}
+
+  \item Given that all the voters had Michigan in either second or third place, find the number of second-place and the number of third-place votes for Michigan.
+    \begin{solution}
+      We proceed identically as above, changing only the value for total points.
+      \begin{align*}
+        \systeme{24x + 23y = 1526, x+y = 65}
+      \end{align*}
+      Then Michigan recieved $y = 34$ votes for third and $x = 31$ for second.
+    \end{solution}
+\end{enumerate}
+\pagebreak
+
+\setcounter{exercise}{68} % 1.69
+\begin{exercise}
+Top-two IRV is a variation of the plurality-with-elimination method in which all the candidates except the top two are eliminated in the first round and their votes transferred to the top two (see Exercises 39 and 40).
+\end{exercise}
+\begin{enumerate}[label=(\alph*)]
+  \item Use the Math Club election to show that top-two IRV can produce a different outcome than plurality-with-elimination.
+    \img{fig 1-9.png}{0.6}
+    \begin{solution}
+      We begin performing top-two IRV on the math club election by counting the number of first place votes for each candidate, which yields
+      \begin{align*}
+        A = 14\qqquad B = 4 \qqquad C = 11 \qqquad D = 8
+      \end{align*}
+      Clearly $A\tand C$ have the most points, so we eliminate $B\tand D$ and reallocate their points.
+      This gives
+      \begin{align*}
+               A = 14 \qqquad
+               \cancel{B = 4} \qqquad
+               C = \color{black}{11}\color{red}\mathop{+}4+8 = 23 \color{black} \qqquad
+               \cancel{D=8}.
+      \end{align*}
+      Hence the winner under top-two IRV is $C$, but Example 1.13 shows the winner under plurality-with-eliminiation is $D$.
+    \end{solution}
+
+  \item Give an example that illustrates why top-two IRV violates the monotonicity criterion. \label{1.69.b}
+    \begin{solution}
+      Consider the following preference tables.
+      \begin{center}
+      \begin{tabular}{ c | c | c | c | c }
+          $n$ &    4    &    5    &    6    &    2    \\
+          \hline
+          1st     & $A$ & $B$ & $C$ & $A$ \\
+          \hline
+          2nd     & $B$ & $C$ & $A$ & $C$ \\
+          \hline
+          3rd     & $C$ & $A$ & $B$ & $B$
+      \end{tabular}\qqquad
+      \begin{tabular}{ c | c | c | c }
+          $n$ &    4    &    5    &    8    \\
+          \hline
+          1st     & $A$ & $B$ & $C$ \\
+          \hline
+          2nd     & $B$ & $C$ & $A$ \\
+          \hline
+          3rd     & $C$ & $A$ & $B$
+        \end{tabular}
+      \end{center}
+      In the first table, we have $A=6;\ B=5;\ C=6$.
+      We eliminate $B$ and their points go to $C=6+5=11$, who then takes the election.
+
+      Suppose before casting their ballots, the two voters with $A>C>B$ ballots decide to vote $C>A>B$ instead.
+      Represented in the second table, we can see that now $A=4;\ B=5;\ C=8$.
+      We now eliminate $A$ instead of $B$, making $B=5+4=9$ the new winner of the election.
+
+      Hence the two extra votes given to $C$ ended up costing them the election, violating the monotonicity criterion.
+    \end{solution}
+
+  \item Give an example that illustrates why top-two IRV violates the Condorcet criterion.
+    \begin{solution}
+      Consider the first of the two preference tables in part \ref{1.69.b}, and recall that $C$ wins in this scenario.
+      In a head-to-head between $C\tand B$, however, notice that $B=9\tand C=8$.
+      Hence $C$ does not take the majority of votes in every head-to-head, violating the Condorcet criterion.
+    \end{solution}
+\end{enumerate}
+
+\end{document}
+
